@@ -2,11 +2,7 @@
 
 > Read-only monitoring dashboard for vLLM deployments behind LiteLLM.
 
-![Dark live monitor](docs/screenshots/dashboard-live.gif)
-
-The repository also contains static light and dark PNG previews in `docs/screenshots/`.
-
-## Overview
+## 🎯 Overview
 
 LiteLLM vLLM Monitor is a standalone FastAPI service that discovers vLLM deployments from LiteLLM and polls their operational metrics directly from each vLLM instance.
 
@@ -18,7 +14,13 @@ The dashboard combines three read-only data sources:
 2. vLLM provides live health and Prometheus metrics for each deployment.
 3. LiteLLM PostgreSQL spend logs provide historical prompt distribution when configured.
 
-## Features
+## 📸 Screenshots
+
+![Dark live monitor](docs/screenshots/dashboard-live.gif)
+
+Static light and dark PNG previews are available in `docs/screenshots/`.
+
+## ✨ Features
 
 - discovers deployment targets through LiteLLM `/model/info`
 - derives vLLM endpoint URLs from each deployment `api_base`
@@ -38,7 +40,7 @@ The dashboard combines three read-only data sources:
 - keeps provider and database credentials on the server side
 - exposes read-only JSON endpoints for future routing or external dashboards
 
-## Architecture and data flow
+## 🧩 Architecture and data flow
 
 ```text
 LiteLLM /model/info
@@ -66,7 +68,7 @@ LiteLLM PostgreSQL LiteLLM_SpendLogs
 
 The collector refreshes deployment snapshots independently of browser requests. The browser refreshes the capacity view every two seconds and the distribution view every thirty seconds.
 
-## Data sources and metric mapping
+## 📊 Data sources and metric mapping
 
 | Dashboard value | Source | Calculation or fallback |
 | --- | --- | --- |
@@ -86,7 +88,7 @@ The collector refreshes deployment snapshots independently of browser requests. 
 
 TTFT, prefix hit rate, and MTP acceptance are interval values. They need a baseline and new counter samples. After a service restart, the first sample may be cumulative or unavailable until the next interval.
 
-## Requirements
+## 📦 Requirements
 
 Runtime requirements:
 
@@ -104,7 +106,7 @@ Python dependencies are listed in `requirements.txt`:
 
 PostgreSQL is optional. Without it, the capacity dashboard remains available and only the distribution view reports that its database is unavailable.
 
-## Configuration
+## 🔧 Configuration
 
 Create a local environment file from the example:
 
@@ -170,7 +172,7 @@ POSTGRES_DSN=postgresql://user:password@host:5432/litellm
 
 The distribution query is read-only and time-bounded. It reads `LiteLLM_SpendLogs`, normalizes `/v1` API suffixes, and returns only model groups that have more than one distinct deployment.
 
-## Running
+## 🚀 Running
 
 The `_run.sh` helper creates a local virtual environment, installs `requirements.txt`, loads `.env`, and starts Uvicorn on port `8090` by default:
 
@@ -194,7 +196,7 @@ curl http://127.0.0.1:8090/api/capacity
 curl 'http://127.0.0.1:8090/api/distribution?hours=24&model_group=qwen'
 ```
 
-## HTTP API
+## 🔌 HTTP API
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
@@ -206,7 +208,7 @@ curl 'http://127.0.0.1:8090/api/distribution?hours=24&model_group=qwen'
 
 `/api/distribution` accepts `hours` from 1 to 168 and an optional `model_group` filter.
 
-## Project structure
+## 🗂️ Project structure
 
 ```text
 /
@@ -226,7 +228,7 @@ curl 'http://127.0.0.1:8090/api/distribution?hours=24&model_group=qwen'
     └── dashboard-live.gif        # Dark live preview
 ```
 
-## Tests
+## 🧪 Tests
 
 Run the unit tests with:
 
@@ -236,7 +238,7 @@ python -m unittest discover -s tests -v
 
 The tests cover Prometheus parsing, metric aggregation, cache percentage conversion, TTFT counter inputs, metrics URL derivation, and explicit target configuration.
 
-## Limitations
+## ⚠️ Limitations
 
 - The monitor is not a LiteLLM router and does not change request distribution.
 - It does not intercept prompts or maintain a request-level ledger.
