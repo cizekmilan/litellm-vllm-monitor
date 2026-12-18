@@ -3,9 +3,15 @@ const distributionRows = document.getElementById("distributionRows");
 const distributionHours = document.getElementById("distributionHours");
 const distributionModel = document.getElementById("distributionModel");
 const trafficHeader = document.getElementById("trafficHeader");
-const themeSelect = document.getElementById("themeSelect");
+const themeButton = document.getElementById("themeButton");
+const themeButtonIcon = document.getElementById("themeButtonIcon");
+const themeButtonLabel = document.getElementById("themeButtonLabel");
+const themeMenu = document.getElementById("themeMenu");
+const themeOptions = [...document.querySelectorAll("[data-theme-option]")];
 const distributionStats = new Map();
 const themeStorageKey = "vllm-monitor-theme";
+const themeLabels = { auto: "System", light: "Light", dark: "Dark" };
+const themeIcons = { auto: "◐", light: "☼", dark: "☾" };
 
 const value = (item) => item === null || item === undefined ? "N/A" : Number.isInteger(item) ? item : item.toFixed(2);
 const escapeHtml = (text) => String(text).replace(/[&<>'"]/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[char]));
@@ -20,6 +26,14 @@ function applyTheme(theme) {
     delete document.documentElement.dataset.theme;
   }
   localStorage.setItem(themeStorageKey, theme);
+  themeButtonIcon.textContent = themeIcons[theme];
+  themeButtonLabel.textContent = themeLabels[theme];
+  themeOptions.forEach((option) => { option.setAttribute("aria-selected", String(option.dataset.themeOption === theme)); });
+}
+
+function closeThemeMenu() {
+  themeMenu.hidden = true;
+  themeButton.setAttribute("aria-expanded", "false");
 }
 
 function updateTrafficHeader() {
@@ -110,8 +124,22 @@ async function refreshDistribution() {
 
 distributionHours.addEventListener("change", () => { updateTrafficHeader(); refreshDistribution(); });
 distributionModel.addEventListener("change", refreshDistribution);
-themeSelect.value = localStorage.getItem(themeStorageKey) || "auto";
-themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
+applyTheme(localStorage.getItem(themeStorageKey) || "auto");
+themeButton.addEventListener("click", () => {
+  const isOpen = !themeMenu.hidden;
+  themeMenu.hidden = isOpen;
+  themeButton.setAttribute("aria-expanded", String(!isOpen));
+});
+themeOptions.forEach((option) => option.addEventListener("click", () => {
+  applyTheme(option.dataset.themeOption);
+  closeThemeMenu();
+}));
+document.addEventListener("click", (event) => {
+  if (!themeMenu.hidden && !event.target.closest(".theme-picker")) closeThemeMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeThemeMenu();
+});
 updateTrafficHeader();
 refreshCapacity().then(refreshDistribution);
 setInterval(refreshCapacity, 2000);

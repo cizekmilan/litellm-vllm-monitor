@@ -19,14 +19,25 @@
           <h1>vLLM Capacity</h1>
           <p>Read-only snapshot. Updated every 2 seconds.</p>
         </div>
-        <label class="theme-control" for="themeSelect">
-          <span>Theme</span>
-          <select id="themeSelect">
-            <option value="auto">Auto</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+        <div class="theme-picker">
+          <button id="themeButton" class="theme-button" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span id="themeButtonIcon" class="theme-icon" aria-hidden="true">◐</span>
+            <span id="themeButtonLabel">System</span>
+            <span class="theme-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div id="themeMenu" class="theme-menu" role="listbox" aria-label="Theme" hidden>
+            <div class="theme-menu-title">Theme</div>
+            <button class="theme-option" type="button" role="option" data-theme-option="light" aria-selected="false">
+              <span class="theme-icon" aria-hidden="true">☼</span><span>Light</span>
+            </button>
+            <button class="theme-option" type="button" role="option" data-theme-option="dark" aria-selected="false">
+              <span class="theme-icon" aria-hidden="true">☾</span><span>Dark</span>
+            </button>
+            <button class="theme-option" type="button" role="option" data-theme-option="auto" aria-selected="false">
+              <span class="theme-icon" aria-hidden="true">◐</span><span>System</span>
+            </button>
+          </div>
+        </div>
       </header>
       <div class="card">
         <table class="capacity-table">
