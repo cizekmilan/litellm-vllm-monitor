@@ -4,12 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>vLLM Capacity</title>
+    <script>
+      const savedTheme = localStorage.getItem("vllm-monitor-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    </script>
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
     <main>
-      <h1>vLLM Capacity</h1>
-      <p>Read-only snapshot. Updated every 2 seconds.</p>
+      <header class="page-header">
+        <div>
+          <h1>vLLM Capacity</h1>
+          <p>Read-only snapshot. Updated every 2 seconds.</p>
+        </div>
+        <label class="theme-control" for="themeSelect">
+          <span>Theme</span>
+          <select id="themeSelect">
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </header>
       <div class="card">
         <table class="capacity-table">
           <thead><tr><th>Model / deployment</th><th>Active</th><th>Queued</th><th>Preempt</th><th>Total</th><th id="trafficHeader">Traffic / 24h</th><th>KV cache</th><th>Prefix hit</th><th>TTFT</th><th>MTP acceptance</th><th>Health</th><th>Data</th></tr></thead>

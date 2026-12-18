@@ -3,13 +3,24 @@ const distributionRows = document.getElementById("distributionRows");
 const distributionHours = document.getElementById("distributionHours");
 const distributionModel = document.getElementById("distributionModel");
 const trafficHeader = document.getElementById("trafficHeader");
+const themeSelect = document.getElementById("themeSelect");
 const distributionStats = new Map();
+const themeStorageKey = "vllm-monitor-theme";
 
 const value = (item) => item === null || item === undefined ? "N/A" : Number.isInteger(item) ? item : item.toFixed(2);
 const escapeHtml = (text) => String(text).replace(/[&<>'"]/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[char]));
 const deploymentBase = (url) => String(url).replace(/\/metrics\/?$/, "").replace(/\/v1\/?$/, "");
 const compact = (number) => number >= 1000000 ? `${(number / 1000000).toFixed(1)}M` : number >= 1000 ? `${(number / 1000).toFixed(1)}K` : `${Math.round(number)}`;
 const periodLabel = () => ({"72":"3d", "168":"7d"}[distributionHours.value] || `${distributionHours.value}h`);
+
+function applyTheme(theme) {
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.theme = theme;
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+  localStorage.setItem(themeStorageKey, theme);
+}
 
 function updateTrafficHeader() {
   trafficHeader.textContent = `Traffic / ${periodLabel()}`;
@@ -99,6 +110,8 @@ async function refreshDistribution() {
 
 distributionHours.addEventListener("change", () => { updateTrafficHeader(); refreshDistribution(); });
 distributionModel.addEventListener("change", refreshDistribution);
+themeSelect.value = localStorage.getItem(themeStorageKey) || "auto";
+themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
 updateTrafficHeader();
 refreshCapacity().then(refreshDistribution);
 setInterval(refreshCapacity, 2000);
