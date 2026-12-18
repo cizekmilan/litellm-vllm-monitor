@@ -1,6 +1,18 @@
-# vLLM Capacity UI plugin
+# LiteLLM vLLM Monitor
 
-Read-only demo collector for vLLM capacity metrics. It is deliberately a separate process and does not participate in LiteLLM request routing.
+Read-only monitor for vLLM deployment health, capacity and traffic. It is deliberately a separate process and does not participate in LiteLLM request routing.
+
+## Preview
+
+The previews use safe mock metrics with real model and deployment names. Hostnames are replaced with `example.com`.
+
+![Light theme](docs/screenshots/dashboard-light.png)
+
+![Dark theme](docs/screenshots/dashboard-dark.png)
+
+Dark live preview: [dashboard-live.gif](docs/screenshots/dashboard-live.gif)
+
+![Dark live monitor](docs/screenshots/dashboard-live.gif)
 
 ## Local run
 
