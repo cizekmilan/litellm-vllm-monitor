@@ -2,6 +2,9 @@
 
 > Read-only monitoring dashboard for vLLM deployments behind LiteLLM.
 
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 ## 🎯 Overview
 
 LiteLLM vLLM Monitor is a standalone FastAPI service that discovers vLLM deployments from LiteLLM and polls their operational metrics directly from each vLLM instance.
