@@ -222,11 +222,7 @@ curl 'http://127.0.0.1:8090/api/distribution?hours=24&model_group=qwen'
 ├── .env.example                   # Example configuration
 ├── docs/
 │   ├── promo/                      # Project cards and promotional artwork
-│   │   ├── litellm-vllm-monitor-banner.png
-│   │   ├── litellm-vllm-monitor-card.png
-│   │   └── litellm-vllm-monitor-card-alt.png
 │   └── screenshots/                # Dashboard previews
-│       └── dashboard-live.gif      # Dark live preview
 ├── tests/
 │   └── test_app.py                # Collector and metric parsing tests
 ```
