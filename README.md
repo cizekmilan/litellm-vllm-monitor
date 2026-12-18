@@ -221,8 +221,8 @@ curl 'http://127.0.0.1:8090/api/distribution?hours=24&model_group=qwen'
 ├── pyproject.toml                 # Project metadata
 ├── .env.example                   # Example configuration
 ├── docs/
-│   ├── promo/                      # Project cards and promotional artwork
-│   └── screenshots/                # Dashboard previews
+│   ├── promo/                     # Project cards and promotional artwork
+│   └── screenshots/               # Dashboard previews
 ├── tests/
 │   └── test_app.py                # Collector and metric parsing tests
 ```
