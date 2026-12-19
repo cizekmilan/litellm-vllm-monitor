@@ -42,7 +42,7 @@ class Snapshot:
     ttft_ms: float | None
     ttft_trend: str | None
     ttft_window: str | None
-    ttft_history: tuple[float, ...]
+    ttft_history: tuple[float | None, ...]
     health_status: str | None
     mtp_acceptance_rate: float | None
     observed_at: float | None
@@ -206,7 +206,7 @@ class CapacityStore:
     def __init__(self) -> None:
         self._snapshots: dict[str, Snapshot] = {}
         self._ttft_baselines: dict[str, tuple[float, float]] = {}
-        self._ttft_history: dict[str, list[float]] = {}
+        self._ttft_history: dict[str, list[float | None]] = {}
         self._mtp_baselines: dict[str, tuple[float, float]] = {}
         self._prefix_baselines: dict[str, tuple[float, float]] = {}
         self._targets: tuple[Target, ...] = ()
@@ -323,10 +323,15 @@ class CapacityStore:
                     ttft_window = "cumulative"
                     new_ttft_sample = True
                 self._ttft_baselines[target.target_id] = (ttft_sum, ttft_count)
-            if new_ttft_sample and ttft_ms is not None:
-                history = self._ttft_history.setdefault(target.target_id, [])
-                history.append(ttft_ms)
-                del history[:-10]
+            if ttft_sum is not None and ttft_count is not None:
+                history = self._ttft_history.get(target.target_id)
+                if new_ttft_sample and ttft_ms is not None:
+                    history = self._ttft_history.setdefault(target.target_id, [])
+                    history.append(ttft_ms)
+                elif history is not None:
+                    history.append(None)
+                if history is not None:
+                    del history[:-10]
             ttft_history = tuple(self._ttft_history.get(target.target_id, ()))
             prefix_hits = _metric_sum(metrics, ("vllm:prefix_cache_hits_total",))
             prefix_queries = _metric_sum(metrics, ("vllm:prefix_cache_queries_total",))

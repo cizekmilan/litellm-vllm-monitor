@@ -42,9 +42,11 @@ function updateTrafficHeader() {
 
 function renderTtftChart(history) {
   if (!Array.isArray(history) || history.length === 0) return "";
-  const max = Math.max(...history, 1);
-  const bars = history.map((sample) => `<span class="ttft-bar" title="${sample.toFixed(1)} ms" style="height:${Math.max(2, sample / max * 28)}px"></span>`).join("");
-  return `<div class="ttft-chart" aria-label="Last ${history.length} TTFT values">${bars}</div>`;
+  const max = Math.max(...history.filter((sample) => sample !== null), 1);
+  const bars = history.map((sample) => sample === null
+    ? `<span class="ttft-bar ttft-idle" title="No completed requests in interval"></span>`
+    : `<span class="ttft-bar" title="${sample.toFixed(1)} ms" style="height:${Math.max(2, sample / max * 28)}px"></span>`).join("");
+  return `<div class="ttft-chart" aria-label="Last ${history.length} TTFT intervals">${bars}</div>`;
 }
 
 function updateModelOptions(data) {
@@ -80,7 +82,7 @@ function renderCapacity(data) {
       const fill = kv === null ? 0 : Math.min(100, Math.max(0, kv));
       const fillClass = kv !== null && kv >= 95 ? "fill fill-danger" : kv !== null && kv >= 80 ? "fill fill-warning" : "fill";
       const context = item.context_tokens_per_user === null ? (item.context_error || "N/A") : `${item.context_tokens_per_user.toLocaleString()} tokens`;
-      const ttft = item.ttft_ms === null ? "N/A" : `${item.ttft_ms.toFixed(0)} ms${item.ttft_window === "cumulative" ? " (hist.)" : ""} ${item.ttft_trend === "up" ? "↑" : item.ttft_trend === "down" ? "↓" : item.ttft_trend === "flat" ? "→" : ""}`;
+      const ttft = item.ttft_ms === null ? "N/A" : `${item.ttft_ms.toFixed(0)} ms ${item.ttft_trend === "up" ? "↑" : item.ttft_trend === "down" ? "↓" : item.ttft_trend === "flat" ? "→" : ""}`;
       const health = item.health_status === "healthy" ? `<span class="badge badge-ok">OK</span>` : item.health_status === "unhealthy" ? `<span class="badge badge-down">DOWN</span>` : `<span class="badge badge-na">N/A</span>`;
       const mtp = item.mtp_acceptance_rate === null ? "N/A" : `${item.mtp_acceptance_rate.toFixed(1)} %`;
       const traffic = item.model_name === distributionModel.value ? distributionStats.get(deploymentBase(item.metrics_url)) : null;
